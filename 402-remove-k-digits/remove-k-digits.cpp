@@ -2,21 +2,25 @@ class Solution {
 public:
     string removeKdigits(string num, int k) {
         string st;
+
         for(char c : num){
-            while(!st.empty() && k > 0 && st.back() > c){
+
+            while(!st.empty() && k && st.back() > c){
                 st.pop_back();
                 k--;
             }
             st.push_back(c);
         }
-        while(k > 0){
+        while(k){
             st.pop_back();
             k--;
         }
         int i = 0;
         while(i < (int)st.size()-1 && st[i] == '0')
             i++;
+
         st = st.substr(i);
-        return st.empty() ? "0" : st ;
+
+        return st.empty() ? "0" : st;
     }
 };
